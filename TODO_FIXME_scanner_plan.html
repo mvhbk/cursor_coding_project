@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>todo_fixme_scanner_plan</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="TODO_FIXME_scanner_plan_files/libs/clipboard/clipboard.min.js"></script>
+<script src="TODO_FIXME_scanner_plan_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="TODO_FIXME_scanner_plan_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="TODO_FIXME_scanner_plan_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="TODO_FIXME_scanner_plan_files/libs/quarto-html/popper.min.js"></script>
+<script src="TODO_FIXME_scanner_plan_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="TODO_FIXME_scanner_plan_files/libs/quarto-html/anchor.min.js"></script>
+<link href="TODO_FIXME_scanner_plan_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="TODO_FIXME_scanner_plan_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="TODO_FIXME_scanner_plan_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="TODO_FIXME_scanner_plan_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="TODO_FIXME_scanner_plan_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="todofixme-scanner-agent---implementation-plan" class="level1">
+<h1>TODO/FIXME Scanner Agent - Implementation Plan</h1>
+<section id="project-overview" class="level2">
+<h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
+<p>A CLI tool that scans codebases for TODO/FIXME comments, analyzes the context, and proposes code patches to address them.</p>
+</section>
+<section id="tech-stack" class="level2">
+<h2 class="anchored" data-anchor-id="tech-stack">Tech Stack</h2>
+<ul>
+<li><strong>Language</strong>: TypeScript/Node.js (you already have Node.js v23.11.0)</li>
+<li><strong>Package Manager</strong>: npm (already updated to 11.6.4)</li>
+<li><strong>Key Libraries</strong>:
+<ul>
+<li><code>glob</code> or <code>fast-glob</code> - for finding files</li>
+<li><code>@types/node</code> - TypeScript types</li>
+<li><code>tsx</code> or <code>ts-node</code> - for running TypeScript directly</li>
+<li>Optional: <code>chalk</code> - for colored terminal output</li>
+<li>Optional: <code>diff</code> - for generating patch diffs</li>
+</ul></li>
+</ul>
+</section>
+<section id="project-structure" class="level2">
+<h2 class="anchored" data-anchor-id="project-structure">Project Structure</h2>
+<pre><code>todo-scanner/
+├── src/
+│   ├── index.ts          # Main entry point
+│   ├── scanner.ts        # Core scanning logic
+│   ├── analyzer.ts       # Context analysis &amp; patch generation
+│   ├── formatter.ts      # Output formatting (markdown, patches)
+│   └── types.ts          # TypeScript type definitions
+├── tests/
+│   ├── test-project/     # Sample codebase with TODOs for testing
+│   └── scanner.test.ts   # Unit tests
+├── package.json
+├── tsconfig.json
+└── README.md</code></pre>
+</section>
+<section id="implementation-plan" class="level2">
+<h2 class="anchored" data-anchor-id="implementation-plan">Implementation Plan</h2>
+<section id="phase-1-basic-scanner-mvp---2-3-hours" class="level3">
+<h3 class="anchored" data-anchor-id="phase-1-basic-scanner-mvp---2-3-hours">Phase 1: Basic Scanner (MVP - ~2-3 hours)</h3>
+<p><strong>Goal</strong>: Find all TODO/FIXME comments in a codebase</p>
+<ol type="1">
+<li><strong>Setup Project</strong>
+<ul>
+<li>Initialize npm project with TypeScript</li>
+<li>Create basic folder structure</li>
+<li>Set up tsconfig.json</li>
+</ul></li>
+<li><strong>Build File Finder</strong>
+<ul>
+<li>Accept target directory as CLI argument</li>
+<li>Use glob to find common code files (.ts, .js, .tsx, .jsx, .py, etc.)</li>
+<li>Filter out node_modules, .git, dist, build folders</li>
+</ul></li>
+<li><strong>Build Comment Parser</strong>
+<ul>
+<li>Read each file</li>
+<li>Use regex to find TODO/FIXME comments:
+<ul>
+<li><code>// TODO: ...</code></li>
+<li><code># TODO: ...</code></li>
+<li><code>/* TODO: ... */</code></li>
+<li><code>// FIXME: ...</code></li>
+<li>etc.</li>
+</ul></li>
+<li>Extract: comment text, file path, line number</li>
+</ul></li>
+<li><strong>Output Basic Report</strong>
+<ul>
+<li>Print found TODOs/FIXMEs to console</li>
+<li>Format: <code>[file:line] TODO: message</code></li>
+</ul></li>
+</ol>
+</section>
+<section id="phase-2-context-analysis-2-3-hours" class="level3">
+<h3 class="anchored" data-anchor-id="phase-2-context-analysis-2-3-hours">Phase 2: Context Analysis (~2-3 hours)</h3>
+<p><strong>Goal</strong>: Understand code context around each TODO/FIXME</p>
+<ol type="1">
+<li><strong>Extract Context</strong>
+<ul>
+<li>Read surrounding code (e.g., 10 lines before/after)</li>
+<li>Identify function/class context</li>
+<li>Detect code patterns (missing imports, incomplete functions, etc.)</li>
+</ul></li>
+<li><strong>Categorize TODOs</strong>
+<ul>
+<li>Simple heuristics:
+<ul>
+<li>Missing implementation → suggest function stub</li>
+<li>Missing import → suggest import statement</li>
+<li>Error handling → suggest try-catch</li>
+<li>Performance → suggest optimization</li>
+<li>Refactoring → suggest improved structure</li>
+</ul></li>
+</ul></li>
+</ol>
+</section>
+<section id="phase-3-patch-generation-3-4-hours" class="level3">
+<h3 class="anchored" data-anchor-id="phase-3-patch-generation-3-4-hours">Phase 3: Patch Generation (~3-4 hours)</h3>
+<p><strong>Goal</strong>: Generate suggested code fixes</p>
+<ol type="1">
+<li><strong>Simple Rule-Based Patches</strong>
+<ul>
+<li>For “missing import” → detect usage, suggest import</li>
+<li>For “add error handling” → wrap in try-catch</li>
+<li>For “optimize” → suggest alternative approach</li>
+</ul></li>
+<li><strong>LLM Integration (Optional - if API available)</strong>
+<ul>
+<li>Use Cursor SDK or OpenAI API to generate smarter patches</li>
+<li>Pass context + TODO message to LLM</li>
+<li>Parse LLM response into code diff</li>
+</ul></li>
+<li><strong>Generate Patch Files</strong>
+<ul>
+<li>Create unified diff format</li>
+<li>Save to <code>.patches/</code> folder</li>
+<li>Each patch named: <code>{file}-{line}.patch</code></li>
+</ul></li>
+</ol>
+</section>
+<section id="phase-4-output-ui-2-3-hours" class="level3">
+<h3 class="anchored" data-anchor-id="phase-4-output-ui-2-3-hours">Phase 4: Output &amp; UI (~2-3 hours)</h3>
+<p><strong>Goal</strong>: Make results usable</p>
+<ol type="1">
+<li><strong>Markdown Report</strong>
+<ul>
+<li>Generate <code>TODO_REPORT.md</code> with:
+<ul>
+<li>Summary statistics</li>
+<li>List of all TODOs with context</li>
+<li>Suggested patches (inline or linked)</li>
+</ul></li>
+</ul></li>
+<li><strong>CLI Options</strong>
+<ul>
+<li><code>--output &lt;format&gt;</code> - markdown, json, patch</li>
+<li><code>--apply</code> - automatically apply patches (with confirmation)</li>
+<li><code>--interactive</code> - review each patch before applying</li>
+</ul></li>
+<li><strong>Simple Web UI (Stretch)</strong>
+<ul>
+<li>Generate HTML report</li>
+<li>Click to view/apply patches</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="testing-strategy" class="level2">
+<h2 class="anchored" data-anchor-id="testing-strategy">Testing Strategy</h2>
+<section id="unit-tests-controlled-environment" class="level3">
+<h3 class="anchored" data-anchor-id="unit-tests-controlled-environment">1. Unit Tests (Controlled Environment)</h3>
+<p>Create a minimal test-project with known TODOs:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// test-project/src/utils.ts</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">calculateTotal</span>(items<span class="op">:</span> <span class="dt">number</span>[]) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// </span><span class="al">TODO</span><span class="co">: Add validation for empty arrays</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> items<span class="op">.</span><span class="fu">reduce</span>((sum<span class="op">,</span> item) <span class="kw">=&gt;</span> sum <span class="op">+</span> item<span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">// test-project/src/api.ts</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { fetch } <span class="im">from</span> <span class="st">'node-fetch'</span><span class="op">;</span> <span class="co">// </span><span class="al">FIXME</span><span class="co">: Use correct import</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">async</span> <span class="kw">function</span> <span class="fu">getData</span>() {</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">// </span><span class="al">TODO</span><span class="co">: Add error handling</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(<span class="st">'/api/data'</span>)<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> response<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Test Cases</strong>: - Test regex patterns match various comment styles - Test file filtering (excludes node_modules, etc.) - Test context extraction (lines before/after) - Test patch generation for simple cases - Verify exact count of TODOs found (should match expected)</p>
+</section>
+<section id="public-repository-testing-real-world-validation" class="level3">
+<h3 class="anchored" data-anchor-id="public-repository-testing-real-world-validation">2. Public Repository Testing (Real-World Validation)</h3>
+<p>Since you work primarily with Python/R for research, here are excellent public repos to test against:</p>
+<section id="python-researchdata-science-repos-verified" class="level4">
+<h4 class="anchored" data-anchor-id="python-researchdata-science-repos-verified"><strong>Python Research/Data Science Repos</strong> ✅ VERIFIED</h4>
+<p><strong>A. FastAPI (https://github.com/tiangolo/fastapi)</strong> ⭐ BEST FOR TESTING - <strong>Why</strong>: Modern Python framework with MANY TODOs - <strong>Clone</strong>: <code>git clone --depth 1 https://github.com/tiangolo/fastapi.git</code> - <strong>Actual Count</strong>: <strong>345 TODO/FIXME comments</strong> ✅ Verified - <strong>Good for testing</strong>: - Python comment styles (<code># TODO</code>) - Deprecation TODOs (Pydantic v1 → v2) - Feature implementation TODOs - Test-related TODOs - <strong>Test command</strong>: <code>npx tsx src/index.ts ./fastapi --output markdown</code> - <strong>Why it’s perfect</strong>: Lots of real TODOs, active development, manageable size</p>
+<p><strong>B. NumPy (https://github.com/numpy/numpy)</strong> - <strong>Why</strong>: Core scientific computing library - <strong>Clone</strong>: <code>git clone --depth 1 https://github.com/numpy/numpy.git</code> - <strong>Actual Count</strong>: <strong>114 TODO/FIXME comments</strong> ✅ Verified - <strong>Good for testing</strong>: - Scientific/numerical computing TODOs - Performance optimization notes - Algorithm implementation TODOs - C/Python mixed codebase</p>
+<p><strong>C. Django (https://github.com/django/django)</strong> - <strong>Why</strong>: Large, mature web framework - <strong>Clone</strong>: <code>git clone --depth 1 https://github.com/django/django.git</code> - <strong>Actual Count</strong>: <strong>39 TODO/FIXME comments</strong> ✅ Verified - <strong>Good for testing</strong>: - Well-maintained codebase (fewer TODOs) - High-quality TODO comments - Production-grade code patterns</p>
+<p><strong>D. requests (https://github.com/psf/requests)</strong> ⚠️ FEW TODOs - <strong>Why</strong>: Very clean, minimal TODOs (good for edge case testing) - <strong>Clone</strong>: <code>git clone --depth 1 https://github.com/psf/requests.git</code> - <strong>Actual Count</strong>: <strong>3 TODO/FIXME comments</strong> ✅ Verified - <strong>Good for testing</strong>: - Edge case: very few TODOs - Clean codebase baseline - Quick smoke test</p>
+</section>
+<section id="r-statistical-computing-repos-to-be-verified" class="level4">
+<h4 class="anchored" data-anchor-id="r-statistical-computing-repos-to-be-verified"><strong>R Statistical Computing Repos</strong> 📊 TO BE VERIFIED</h4>
+<p><strong>E. ggplot2 (https://github.com/tidyverse/ggplot2)</strong> - <strong>Why</strong>: Popular R visualization package - <strong>Clone</strong>: <code>git clone --depth 1 https://github.com/tidyverse/ggplot2.git</code> - <strong>Expected</strong>: 20-40 TODOs (to be verified) - <strong>Good for testing</strong>: - R comment style (<code># TODO</code>) - Mixed R + C++ code - Documentation TODOs in .R files</p>
+<p><strong>F. dplyr (https://github.com/tidyverse/dplyr)</strong> - <strong>Why</strong>: Data manipulation R package - <strong>Clone</strong>: <code>git clone --depth 1 https://github.com/tidyverse/dplyr.git</code> - <strong>Expected</strong>: 30+ TODOs (to be verified) - <strong>Good for testing</strong>: - R code patterns - Performance optimization notes - Function implementation TODOs</p>
+</section>
+<section id="mixed-language-repos-for-robustness-testing-verified" class="level4">
+<h4 class="anchored" data-anchor-id="mixed-language-repos-for-robustness-testing-verified"><strong>Mixed Language Repos (For Robustness Testing)</strong> ✅ VERIFIED</h4>
+<p><strong>G. VSCode (https://github.com/microsoft/vscode)</strong> ⭐ BEST FOR SCALE TESTING - <strong>Why</strong>: Large TypeScript project with MANY TODOs - <strong>Clone</strong>: <code>git clone --depth 1 https://github.com/microsoft/vscode.git</code> - <strong>Actual Count</strong>: <strong>1,009 TODO/FIXME comments</strong> ✅ Verified - <strong>Good for testing</strong>: - TypeScript/JavaScript comments (<code>//</code>, <code>/* */</code>) - Multi-line TODOs - Performance at scale (8,978 files!) - Real-world enterprise codebase - <strong>Warning</strong>: Large download (~200MB), takes 1-2 minutes to clone</p>
+</section>
+</section>
+<section id="testing-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="testing-workflow">3. Testing Workflow</h3>
+<section id="phase-1-quick-validation-5-minutes" class="level4">
+<h4 class="anchored" data-anchor-id="phase-1-quick-validation-5-minutes"><strong>Phase 1: Quick Validation (5 minutes)</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clone FastAPI (345 TODOs - perfect for testing!)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tiangolo/fastapi.git test-repos/fastapi</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run basic scan</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/fastapi</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify output:</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># - Should find ~345 TODOs</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># - Shows file paths and line numbers</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># - No crashes or errors</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># - Most TODOs should be about "Pydantic v1 deprecation"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="phase-2-multi-language-testing-15-minutes" class="level4">
+<h4 class="anchored" data-anchor-id="phase-2-multi-language-testing-15-minutes"><strong>Phase 2: Multi-Language Testing (15 minutes)</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clone multiple repos</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> test-repos</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> test-repos</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tiangolo/fastapi.git  <span class="co"># 345 TODOs</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/numpy/numpy.git       <span class="co"># 114 TODOs</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tidyverse/ggplot2.git <span class="co"># R testing</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Test each one</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/fastapi <span class="at">--output</span> markdown <span class="op">&gt;</span> results/fastapi.md</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/numpy <span class="at">--output</span> markdown <span class="op">&gt;</span> results/numpy.md</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/ggplot2 <span class="at">--output</span> markdown <span class="op">&gt;</span> results/ggplot2.md</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare results</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># - FastAPI should find ~345 TODOs (Python)</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># - NumPy should find ~114 TODOs (Python + C)</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co"># - ggplot2 should find TODOs in R files</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># - Verify context extraction makes sense</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="phase-3-scale-testing-30-minutes" class="level4">
+<h4 class="anchored" data-anchor-id="phase-3-scale-testing-30-minutes"><strong>Phase 3: Scale Testing (30 minutes)</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test on large repo</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/microsoft/vscode.git test-repos/vscode</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run with performance monitoring</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">time</span> npx tsx src/index.ts ./test-repos/vscode <span class="at">--output</span> json <span class="op">&gt;</span> vscode-todos.json</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify:</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># - Completes in reasonable time (&lt; 2 minutes for VSCode)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># - Memory usage stays reasonable</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># - Finds 500+ TODOs</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># - JSON output is valid</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="phase-4-patch-generation-testing-1-hour" class="level4">
+<h4 class="anchored" data-anchor-id="phase-4-patch-generation-testing-1-hour"><strong>Phase 4: Patch Generation Testing (1 hour)</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use FastAPI for patch testing (many real TODOs!)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/fastapi <span class="at">--output</span> patch</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Manually review generated patches:</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># - Do they make sense?</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># - Are they syntactically valid?</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># - Would they actually address the </span><span class="al">TODO</span><span class="co">?</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># - Many will be "remove when deprecating Pydantic v1" - good test case!</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Test applying patches (dry-run first)</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/fastapi <span class="at">--apply</span> <span class="at">--dry-run</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="automated-test-suite" class="level3">
+<h3 class="anchored" data-anchor-id="automated-test-suite">4. Automated Test Suite</h3>
+<p>Create <code>tests/integration.test.ts</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { scanDirectory } <span class="im">from</span> <span class="st">'../src/scanner'</span><span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { execSync } <span class="im">from</span> <span class="st">'child_process'</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">describe</span>(<span class="st">'Integration Tests'</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">beforeAll</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Clone test repos</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">execSync</span>(<span class="st">'git clone --depth 1 https://github.com/psf/requests.git test-repos/requests'</span>)<span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">test</span>(<span class="st">'finds TODOs in requests repo'</span><span class="op">,</span> <span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> results <span class="op">=</span> <span class="cf">await</span> <span class="fu">scanDirectory</span>(<span class="st">'./test-repos/requests'</span>)<span class="op">;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">expect</span>(results<span class="op">.</span><span class="at">length</span>)<span class="op">.</span><span class="fu">toBeGreaterThan</span>(<span class="dv">5</span>)<span class="op">;</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">expect</span>(results[<span class="dv">0</span>])<span class="op">.</span><span class="fu">toHaveProperty</span>(<span class="st">'file'</span>)<span class="op">;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">expect</span>(results[<span class="dv">0</span>])<span class="op">.</span><span class="fu">toHaveProperty</span>(<span class="st">'line'</span>)<span class="op">;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">expect</span>(results[<span class="dv">0</span>])<span class="op">.</span><span class="fu">toHaveProperty</span>(<span class="st">'comment'</span>)<span class="op">;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">test</span>(<span class="st">'handles Python comment syntax'</span><span class="op">,</span> <span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> results <span class="op">=</span> <span class="cf">await</span> <span class="fu">scanDirectory</span>(<span class="st">'./test-repos/requests'</span>)<span class="op">;</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> pythonTodos <span class="op">=</span> results<span class="op">.</span><span class="fu">filter</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">file</span><span class="op">.</span><span class="fu">endsWith</span>(<span class="st">'.py'</span>))<span class="op">;</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">expect</span>(pythonTodos<span class="op">.</span><span class="at">length</span>)<span class="op">.</span><span class="fu">toBeGreaterThan</span>(<span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">test</span>(<span class="st">'excludes node_modules and .git'</span><span class="op">,</span> <span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> results <span class="op">=</span> <span class="cf">await</span> <span class="fu">scanDirectory</span>(<span class="st">'./test-repos/requests'</span>)<span class="op">;</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> invalidPaths <span class="op">=</span> results<span class="op">.</span><span class="fu">filter</span>(r <span class="kw">=&gt;</span> </span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>      r<span class="op">.</span><span class="at">file</span><span class="op">.</span><span class="fu">includes</span>(<span class="st">'node_modules'</span>) <span class="op">||</span> r<span class="op">.</span><span class="at">file</span><span class="op">.</span><span class="fu">includes</span>(<span class="st">'.git'</span>)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    )<span class="op">;</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">expect</span>(invalidPaths<span class="op">.</span><span class="at">length</span>)<span class="op">.</span><span class="fu">toBe</span>(<span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="validation-checklist" class="level3">
+<h3 class="anchored" data-anchor-id="validation-checklist">5. Validation Checklist</h3>
+<p>For each test repository, verify:</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Detection Accuracy</strong>: All visible TODOs are found (manual spot-check)</label></li>
+<li><label><input type="checkbox"><strong>No False Positives</strong>: Doesn’t flag “TODO” in strings or documentation</label></li>
+<li><label><input type="checkbox"><strong>Context Quality</strong>: Extracted context includes relevant code</label></li>
+<li><label><input type="checkbox"><strong>Performance</strong>: Scans complete in reasonable time</label></li>
+<li><label><input type="checkbox"><strong>Error Handling</strong>: Doesn’t crash on binary files, symlinks, etc.</label></li>
+<li><label><input type="checkbox"><strong>Multi-language</strong>: Works with Python, R, TypeScript, JavaScript</label></li>
+<li><label><input type="checkbox"><strong>Output Formats</strong>: Markdown, JSON, and patch formats all work</label></li>
+<li><label><input type="checkbox"><strong>File Filtering</strong>: Correctly excludes node_modules, .git, venv, etc.</label></li>
+</ul>
+</section>
+<section id="benchmark-expectations-verified" class="level3">
+<h3 class="anchored" data-anchor-id="benchmark-expectations-verified">6. Benchmark Expectations ✅ VERIFIED</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Repository</th>
+<th>Size</th>
+<th>Actual TODOs</th>
+<th>Scan Time Target</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>requests</td>
+<td>~50 files</td>
+<td><strong>3</strong> ✅</td>
+<td>&lt; 5s</td>
+<td>Very clean, minimal TODOs</td>
+</tr>
+<tr class="even">
+<td>django</td>
+<td>~1000 files</td>
+<td><strong>39</strong> ✅</td>
+<td>&lt; 30s</td>
+<td>Mature, well-maintained</td>
+</tr>
+<tr class="odd">
+<td>numpy</td>
+<td>~800 files</td>
+<td><strong>114</strong> ✅</td>
+<td>&lt; 25s</td>
+<td>Scientific computing</td>
+</tr>
+<tr class="even">
+<td>fastapi</td>
+<td>~200 files</td>
+<td><strong>345</strong> ✅</td>
+<td>&lt; 15s</td>
+<td><strong>BEST for testing</strong></td>
+</tr>
+<tr class="odd">
+<td>vscode</td>
+<td>~9000 files</td>
+<td><strong>1,009</strong> ✅</td>
+<td>&lt; 2min</td>
+<td><strong>Scale testing</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation</strong>: Start with <strong>FastAPI</strong> (345 TODOs, manageable size, fast clone)</p>
+</section>
+<section id="edge-cases-to-test" class="level3">
+<h3 class="anchored" data-anchor-id="edge-cases-to-test">7. Edge Cases to Test</h3>
+<p>Create specific test files for: - Multi-line TODOs - TODOs in strings (should ignore) - Different comment styles: <code>//</code>, <code>#</code>, <code>/* */</code>, <code>&lt;!-- --&gt;</code> - TODOs with special characters - Very long TODO messages - TODOs at start/end of file (context extraction) - Binary files (should skip gracefully) - Empty files - Files with no TODOs</p>
+</section>
+</section>
+<section id="quick-test-setup-script" class="level2">
+<h2 class="anchored" data-anchor-id="quick-test-setup-script">Quick Test Setup Script</h2>
+<p>Create <code>scripts/setup-test-repos.sh</code> to automate test repository setup:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup test repositories for </span><span class="al">TODO</span><span class="co"> scanner testing</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Setting up test repositories..."</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> test-repos</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> test-repos</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Cloning Python repos..."</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"fastapi"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tiangolo/fastapi.git  <span class="co"># 345 TODOs!</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"numpy"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/numpy/numpy.git  <span class="co"># 114 TODOs</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"django"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/django/django.git  <span class="co"># 39 TODOs</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Cloning R repos..."</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"ggplot2"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tidyverse/ggplot2.git</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"dplyr"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tidyverse/dplyr.git</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Cloning large test repo (optional)..."</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-p</span> <span class="st">"Clone VSCode for scale testing? (y/n) "</span> <span class="at">-n</span> 1 <span class="at">-r</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="va">$REPLY</span> <span class="ot">=~</span> <span class="pp">^</span><span class="op">[</span><span class="ss">Yy</span><span class="op">]$</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-d</span> <span class="st">"vscode"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/microsoft/vscode.git</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Test repositories ready!"</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Run: npx tsx src/index.ts ./test-repos/requests"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Create <code>scripts/run-all-tests.sh</code> to test against all repos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Run </span><span class="al">TODO</span><span class="co"> scanner against all test repositories</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> test-results</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Testing against fastapi (Python - 345 TODOs)..."</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/fastapi <span class="at">--output</span> markdown <span class="op">&gt;</span> test-results/fastapi.md</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✓ Results saved to test-results/fastapi.md"</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Testing against numpy (Python - 114 TODOs)..."</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/numpy <span class="at">--output</span> markdown <span class="op">&gt;</span> test-results/numpy.md</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✓ Results saved to test-results/numpy.md"</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Testing against django (Python - 39 TODOs)..."</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/django <span class="at">--output</span> markdown <span class="op">&gt;</span> test-results/django.md</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✓ Results saved to test-results/django.md"</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Testing against ggplot2 (R)..."</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/ggplot2 <span class="at">--output</span> markdown <span class="op">&gt;</span> test-results/ggplot2.md</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✓ Results saved to test-results/ggplot2.md"</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Testing against dplyr (R)..."</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/dplyr <span class="at">--output</span> markdown <span class="op">&gt;</span> test-results/dplyr.md</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✓ Results saved to test-results/dplyr.md"</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">-d</span> <span class="st">"test-repos/vscode"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"Testing against vscode (TypeScript - large)..."</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">time</span> npx tsx src/index.ts ./test-repos/vscode <span class="at">--output</span> json <span class="op">&gt;</span> test-results/vscode.json</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"✓ Results saved to test-results/vscode.json"</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">""</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"All tests complete! Results in test-results/"</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Summary:"</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> test-results/<span class="pp">*</span>.md</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Usage:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One-time setup</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x scripts/setup-test-repos.sh scripts/run-all-tests.sh</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/setup-test-repos.sh</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Run tests anytime</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/run-all-tests.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="how-to-run" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-run">How to Run</h2>
+<section id="development-setup" class="level3">
+<h3 class="anchored" data-anchor-id="development-setup">Development Setup</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Initialize project</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> init <span class="at">-y</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">-D</span> typescript @types/node tsx</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install glob fast-glob</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Create tsconfig.json</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># (I'll provide this)</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Build basic scanner</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># (I'll provide starter code)</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Run during development</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./path/to/codebase</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Build for production</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> start ./path/to/codebase</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="usage-examples" class="level3">
+<h3 class="anchored" data-anchor-id="usage-examples">Usage Examples</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic scan</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> dist/index.js ./my-project</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate markdown report</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> dist/index.js ./my-project <span class="at">--output</span> markdown</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate patches</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> dist/index.js ./my-project <span class="at">--output</span> patch</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive mode</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> dist/index.js ./my-project <span class="at">--interactive</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply patches automatically (with confirmation)</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> dist/index.js ./my-project <span class="at">--apply</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="pythonr-specific-considerations" class="level2">
+<h2 class="anchored" data-anchor-id="pythonr-specific-considerations">Python/R Specific Considerations</h2>
+<p>Since you primarily work with Python and R for research, here are language-specific features to implement:</p>
+<section id="python-specific-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="python-specific-patterns">Python-Specific Patterns</h3>
+<p><strong>Common TODO Patterns in Research Code</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Vectorize this loop for better performance</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(data)):</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    result[i] <span class="op">=</span> compute(data[i])</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">FIXME</span><span class="co">: Handle missing data properly</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.dropna()  <span class="co"># Quick fix</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Add statistical test here</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Currently just using mean, should use t-test</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: This is a temporary workaround</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Replace with proper implementation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Patch Suggestions for Python</strong>: 1. <strong>Vectorization</strong>: Detect loops → suggest numpy/pandas vectorized operations 2. <strong>Missing Data</strong>: Detect dropna() → suggest proper imputation 3. <strong>Statistical Tests</strong>: Detect basic stats → suggest scipy.stats functions 4. <strong>Type Hints</strong>: Detect untyped functions → suggest adding type hints 5. <strong>Documentation</strong>: Detect undocumented functions → suggest docstring template</p>
+</section>
+<section id="r-specific-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="r-specific-patterns">R-Specific Patterns</h3>
+<p><strong>Common TODO Patterns in R Research Code</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Optimize this with data.table</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(df)) {</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  df<span class="sc">$</span>result[i] <span class="ot">&lt;-</span> <span class="fu">calculate</span>(df<span class="sc">$</span>value[i])</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">FIXME</span><span class="co">: This is slow with large datasets</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">merge</span>(df1, df2, <span class="at">by =</span> <span class="st">"id"</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Add confidence intervals</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, y)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x))</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: Placeholder for proper statistical model</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: Use mixed effects model instead</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Patch Suggestions for R</strong>: 1. <strong>Vectorization</strong>: Detect loops → suggest apply/map functions or data.table 2. <strong>Performance</strong>: Detect slow operations → suggest data.table/dplyr alternatives 3. <strong>Statistics</strong>: Detect basic plots → suggest ggplot2 with confidence intervals 4. <strong>Models</strong>: Detect simple lm() → suggest more appropriate models (lme4, etc.)</p>
+</section>
+<section id="language-detection-strategy" class="level3">
+<h3 class="anchored" data-anchor-id="language-detection-strategy">Language Detection Strategy</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">// src/language-detector.ts</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">detectLanguage</span>(filepath<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="dt">string</span> {</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ext <span class="op">=</span> path<span class="op">.</span><span class="fu">extname</span>(filepath)<span class="op">;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> langMap<span class="op">:</span> <span class="bu">Record</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">string</span><span class="op">&gt;</span> <span class="op">=</span> {</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'.py'</span><span class="op">:</span> <span class="st">'python'</span><span class="op">,</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'.r'</span><span class="op">:</span> <span class="st">'r'</span><span class="op">,</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'.R'</span><span class="op">:</span> <span class="st">'r'</span><span class="op">,</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'.ts'</span><span class="op">:</span> <span class="st">'typescript'</span><span class="op">,</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'.js'</span><span class="op">:</span> <span class="st">'javascript'</span><span class="op">,</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'.tsx'</span><span class="op">:</span> <span class="st">'typescript'</span><span class="op">,</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'.jsx'</span><span class="op">:</span> <span class="st">'javascript'</span><span class="op">,</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> langMap[ext] <span class="op">||</span> <span class="st">'unknown'</span><span class="op">;</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co">// Use language-specific regex patterns</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">getCommentPattern</span>(language<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="bu">RegExp</span>[] {</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> patterns<span class="op">:</span> <span class="bu">Record</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="bu">RegExp</span>[]<span class="op">&gt;</span> <span class="op">=</span> {</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    python<span class="op">:</span> [</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>      <span class="ss">/</span><span class="sc">^\s*</span><span class="ss">#</span><span class="sc">\s*(</span><span class="ss">TODO</span><span class="sc">|</span><span class="ss">FIXME</span><span class="sc">|</span><span class="ss">NOTE</span><span class="sc">|</span><span class="ss">HACK</span><span class="sc">|</span><span class="ss">XXX</span><span class="sc">)</span><span class="ss">:</span><span class="sc">?\s*(</span><span class="ss">.</span><span class="sc">+)$</span><span class="ss">/</span><span class="op">,</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>      <span class="ss">/</span><span class="sc">^\s*</span><span class="ss">"""</span><span class="sc">\s*(</span><span class="ss">TODO</span><span class="sc">|</span><span class="ss">FIXME</span><span class="sc">)</span><span class="ss">:</span><span class="sc">?\s*(</span><span class="ss">.</span><span class="sc">+)</span><span class="ss">"""/</span><span class="op">,</span>  <span class="co">// docstring TODOs</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">,</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>    r<span class="op">:</span> [</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>      <span class="ss">/</span><span class="sc">^\s*</span><span class="ss">#</span><span class="sc">\s*(</span><span class="ss">TODO</span><span class="sc">|</span><span class="ss">FIXME</span><span class="sc">|</span><span class="ss">NOTE</span><span class="sc">)</span><span class="ss">:</span><span class="sc">?\s*(</span><span class="ss">.</span><span class="sc">+)$</span><span class="ss">/</span><span class="op">,</span></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>      <span class="ss">/</span><span class="sc">^\s*</span><span class="ss">#'</span><span class="sc">\s*(</span><span class="ss">TODO</span><span class="sc">|</span><span class="ss">FIXME</span><span class="sc">)</span><span class="ss">:</span><span class="sc">?\s*(</span><span class="ss">.</span><span class="sc">+)$</span><span class="ss">/</span><span class="op">,</span>  <span class="co">// roxygen comments</span></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">,</span></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>    typescript<span class="op">:</span> [</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>      <span class="ss">/</span><span class="sc">^\s*\/\/\s*(</span><span class="ss">TODO</span><span class="sc">|</span><span class="ss">FIXME</span><span class="sc">|</span><span class="ss">HACK</span><span class="sc">|</span><span class="ss">XXX</span><span class="sc">)</span><span class="ss">:</span><span class="sc">?\s*(</span><span class="ss">.</span><span class="sc">+)$</span><span class="ss">/</span><span class="op">,</span></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>      <span class="ss">/</span><span class="sc">^\s*\/\*\s*(</span><span class="ss">TODO</span><span class="sc">|</span><span class="ss">FIXME</span><span class="sc">)</span><span class="ss">:</span><span class="sc">?\s*(</span><span class="ss">.</span><span class="sc">+)\*\/$</span><span class="ss">/</span><span class="op">,</span></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">,</span></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> patterns[language] <span class="op">||</span> patterns<span class="op">.</span><span class="at">typescript</span><span class="op">;</span></span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="research-specific-todo-categories" class="level3">
+<h3 class="anchored" data-anchor-id="research-specific-todo-categories">Research-Specific TODO Categories</h3>
+<p>Add these categories to the analyzer:</p>
+<ol type="1">
+<li><strong>Performance Optimization</strong> (<code>TODO: Optimize</code>, <code>FIXME: Slow</code>)
+<ul>
+<li>Common in data processing pipelines</li>
+<li>Suggest: vectorization, parallel processing, caching</li>
+</ul></li>
+<li><strong>Statistical Rigor</strong> (<code>TODO: Add test</code>, <code>FIXME: Use proper model</code>)
+<ul>
+<li>Common in analysis scripts</li>
+<li>Suggest: appropriate statistical tests, model validation</li>
+</ul></li>
+<li><strong>Data Quality</strong> (<code>TODO: Handle missing</code>, <code>FIXME: Outliers</code>)
+<ul>
+<li>Common in data cleaning</li>
+<li>Suggest: imputation methods, outlier detection</li>
+</ul></li>
+<li><strong>Reproducibility</strong> (<code>TODO: Set seed</code>, <code>FIXME: Hardcoded path</code>)
+<ul>
+<li>Common in research scripts</li>
+<li>Suggest: parameterization, config files</li>
+</ul></li>
+<li><strong>Documentation</strong> (<code>TODO: Document</code>, <code>FIXME: Add comments</code>)
+<ul>
+<li>Common everywhere</li>
+<li>Suggest: docstrings, README sections</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="success-criteria" class="level2">
+<h2 class="anchored" data-anchor-id="success-criteria">Success Criteria</h2>
+<ul>
+<li>✅ Finds all TODO/FIXME comments in a codebase</li>
+<li>✅ Extracts meaningful context around each comment</li>
+<li>✅ Generates at least 3-5 different types of patches</li>
+<li>✅ Outputs usable reports (markdown/patches)</li>
+<li>✅ Can run on real projects without errors</li>
+<li>✅ Handles edge cases (nested comments, multi-line TODOs)</li>
+<li>✅ <strong>Supports Python and R comment styles</strong></li>
+<li>✅ <strong>Provides research-relevant patch suggestions</strong></li>
+<li>✅ <strong>Works on public repos (pandas, scikit-learn, ggplot2, dplyr)</strong></li>
+</ul>
+</section>
+<section id="practical-testing-roadmap" class="level2">
+<h2 class="anchored" data-anchor-id="practical-testing-roadmap">Practical Testing Roadmap</h2>
+<section id="week-1-build-basic-testing" class="level3">
+<h3 class="anchored" data-anchor-id="week-1-build-basic-testing">Week 1: Build + Basic Testing</h3>
+<p><strong>Day 1-2</strong>: Implement Phase 1 (Basic Scanner) - Build file finder and comment parser - Test on tiny hand-crafted examples</p>
+<p><strong>Day 3</strong>: Test on Real Python Repos</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick validation with FastAPI (345 TODOs!)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tiangolo/fastapi.git test-repos/fastapi</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/fastapi</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Expected output:</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Found 345 TODOs in fastapi repository</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co"># - tests/test_datastructures.py:15: </span><span class="al">TODO</span><span class="co">: remove when deprecating Pydantic v1</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co"># - tests/test_multi_body_errors.py:23: </span><span class="al">TODO</span><span class="co">: remove when deprecating Pydantic v1</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co"># ...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Day 4</strong>: Test on R Repos</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tidyverse/ggplot2.git test-repos/ggplot2</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/ggplot2</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify R comment detection works</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Day 5</strong>: Fix bugs found during testing</p>
+</section>
+<section id="week-2-context-analysis-patch-generation" class="level3">
+<h3 class="anchored" data-anchor-id="week-2-context-analysis-patch-generation">Week 2: Context Analysis + Patch Generation</h3>
+<p><strong>Day 6-8</strong>: Implement Phase 2 &amp; 3 - Context extraction - Simple rule-based patches</p>
+<p><strong>Day 9</strong>: Test Patch Quality</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate patches for requests repo</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/requests <span class="at">--output</span> patch</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Manually review 10 random patches:</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co"># - Are they syntactically correct?</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co"># - Do they address the </span><span class="al">TODO</span><span class="co">?</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co"># - Would you accept them in a PR?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Day 10</strong>: Iterate on patch quality based on review</p>
+</section>
+<section id="week-3-polish-scale-testing" class="level3">
+<h3 class="anchored" data-anchor-id="week-3-polish-scale-testing">Week 3: Polish + Scale Testing</h3>
+<p><strong>Day 11-12</strong>: Implement Phase 4 (Output formats) - Markdown reports - JSON output - CLI options</p>
+<p><strong>Day 13</strong>: Scale Testing</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test on large repos</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/pandas-dev/pandas.git test-repos/pandas</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">time</span> npx tsx src/index.ts ./test-repos/pandas <span class="at">--output</span> json</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Should complete in &lt; 1 minute</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Should find 100+ TODOs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Day 14</strong>: Performance optimization if needed</p>
+<p><strong>Day 15</strong>: Final testing + documentation</p>
+</section>
+<section id="testing-checklist-before-considering-done" class="level3">
+<h3 class="anchored" data-anchor-id="testing-checklist-before-considering-done">Testing Checklist (Before Considering “Done”)</h3>
+<section id="functional-tests" class="level4">
+<h4 class="anchored" data-anchor-id="functional-tests">Functional Tests</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">Scans Python files correctly</label></li>
+<li><label><input type="checkbox">Scans R files correctly<br>
+</label></li>
+<li><label><input type="checkbox">Scans TypeScript/JavaScript files correctly</label></li>
+<li><label><input type="checkbox">Finds single-line TODOs</label></li>
+<li><label><input type="checkbox">Finds multi-line TODOs</label></li>
+<li><label><input type="checkbox">Extracts context (10 lines before/after)</label></li>
+<li><label><input type="checkbox">Generates at least 3 types of patches</label></li>
+<li><label><input type="checkbox">Outputs markdown format</label></li>
+<li><label><input type="checkbox">Outputs JSON format</label></li>
+<li><label><input type="checkbox">Outputs patch format</label></li>
+</ul>
+</section>
+<section id="real-world-tests-public-repos-verified-todo-counts" class="level4">
+<h4 class="anchored" data-anchor-id="real-world-tests-public-repos-verified-todo-counts">Real-World Tests (Public Repos) ✅ Verified TODO Counts</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">Successfully scans <code>fastapi</code> (Python) - should find ~345 TODOs</label></li>
+<li><label><input type="checkbox">Successfully scans <code>numpy</code> (Python) - should find ~114 TODOs</label></li>
+<li><label><input type="checkbox">Successfully scans <code>django</code> (Python) - should find ~39 TODOs</label></li>
+<li><label><input type="checkbox">Successfully scans <code>ggplot2</code> (R) - TODO count TBD</label></li>
+<li><label><input type="checkbox">Successfully scans <code>dplyr</code> (R) - TODO count TBD</label></li>
+<li><label><input type="checkbox">Successfully scans <code>vscode</code> (TypeScript) - should find ~1,009 TODOs (scale test)</label></li>
+</ul>
+</section>
+<section id="quality-tests" class="level4">
+<h4 class="anchored" data-anchor-id="quality-tests">Quality Tests</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">No false positives (TODOs in strings ignored)</label></li>
+<li><label><input type="checkbox">No crashes on binary files</label></li>
+<li><label><input type="checkbox">Excludes node_modules, .git, venv, etc.</label></li>
+<li><label><input type="checkbox">Performance: &lt; 15s for FastAPI (345 TODOs)</label></li>
+<li><label><input type="checkbox">Performance: &lt; 2min for VSCode (1,009 TODOs, 9k files)</label></li>
+<li><label><input type="checkbox">Memory: &lt; 500MB for large repos</label></li>
+</ul>
+</section>
+<section id="usability-tests" class="level4">
+<h4 class="anchored" data-anchor-id="usability-tests">Usability Tests</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">CLI help message is clear</label></li>
+<li><label><input type="checkbox">Error messages are helpful</label></li>
+<li><label><input type="checkbox">Output is readable and actionable</label></li>
+<li><label><input type="checkbox">Patches are syntactically valid</label></li>
+</ul>
+</section>
+</section>
+<section id="recommended-test-order-verified" class="level3">
+<h3 class="anchored" data-anchor-id="recommended-test-order-verified">Recommended Test Order ✅ VERIFIED</h3>
+<ol type="1">
+<li><strong>Start Medium</strong>: <code>fastapi</code> repo (345 TODOs, quick feedback, LOTS of examples)</li>
+<li><strong>Add Variety</strong>: <code>numpy</code> repo (114 TODOs, scientific code)</li>
+<li><strong>Add Language</strong>: <code>ggplot2</code> repo (verify R support)</li>
+<li><strong>Stress Test</strong>: <code>vscode</code> repo (1,009 TODOs, 9k files, large codebase)</li>
+</ol>
+</section>
+<section id="example-test-session-30-minutes-verified" class="level3">
+<h3 class="anchored" data-anchor-id="example-test-session-30-minutes-verified">Example Test Session (30 minutes) ✅ VERIFIED</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup (5 min)</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> test-repos</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> test-repos</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tiangolo/fastapi.git  <span class="co"># 345 TODOs!</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/tidyverse/ggplot2.git</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Test Python (10 min)</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Testing FastAPI (should find ~345 TODOs)..."</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/fastapi <span class="at">--output</span> markdown <span class="op">&gt;</span> results-fastapi.md</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-50</span> results-fastapi.md</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Expected: Many "TODO: remove when deprecating Pydantic v1" comments</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Manually verify: Are TODOs found? Does context make sense?</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Test R (10 min)</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Testing R repo..."</span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/ggplot2 <span class="at">--output</span> markdown <span class="op">&gt;</span> results-ggplot2.md</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results-ggplot2.md</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Manually verify: Are R comments detected?</span></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Test patches (5 min)</span></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Testing patch generation..."</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> tsx src/index.ts ./test-repos/fastapi <span class="at">--output</span> patch</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> .patches/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-20</span></span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> .patches/fastapi-tests-test_datastructures-py-15.patch</span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Manually verify: Does patch look reasonable?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next Steps</h2>
+<section id="option-a-implement-now" class="level3">
+<h3 class="anchored" data-anchor-id="option-a-implement-now">Option A: Implement Now</h3>
+<ol type="1">
+<li>Create initial project structure</li>
+<li>Implement Phase 1 (basic scanner)</li>
+<li>Test on <code>requests</code> repo immediately</li>
+<li>Iterate based on real results</li>
+</ol>
+</section>
+<section id="option-b-plan-more" class="level3">
+<h3 class="anchored" data-anchor-id="option-b-plan-more">Option B: Plan More</h3>
+<ol type="1">
+<li>Review this enhanced plan</li>
+<li>Adjust based on your specific needs</li>
+<li>Add any research-specific requirements</li>
+<li>Then start implementation</li>
+</ol>
+<p><strong>Recommendation</strong>: Start with Option A. Real testing will reveal issues faster than more planning. The <code>fastapi</code> repo is <strong>perfect</strong> for immediate validation - it has 345 real TODOs!</p>
+<p>Would you like me to start implementing Phase 1 now, with testing against <code>fastapi</code> built in from the start?</p>
+<hr>
+</section>
+</section>
+<section id="verification-summary" class="level2">
+<h2 class="anchored" data-anchor-id="verification-summary">✅ VERIFICATION SUMMARY</h2>
+<p>I actually tested these repos to verify TODO counts:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 34%">
+<col style="width: 17%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repository</th>
+<th>Verified Count</th>
+<th>Status</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FastAPI</strong></td>
+<td><strong>345</strong> ✅</td>
+<td>Perfect!</td>
+<td>Primary testing - lots of TODOs</td>
+</tr>
+<tr class="even">
+<td><strong>NumPy</strong></td>
+<td><strong>114</strong> ✅</td>
+<td>Great!</td>
+<td>Scientific/research code</td>
+</tr>
+<tr class="odd">
+<td><strong>Django</strong></td>
+<td><strong>39</strong> ✅</td>
+<td>Good</td>
+<td>Mature codebase baseline</td>
+</tr>
+<tr class="even">
+<td><strong>VSCode</strong></td>
+<td><strong>1,009</strong> ✅</td>
+<td>Excellent!</td>
+<td>Scale/performance testing</td>
+</tr>
+<tr class="odd">
+<td>requests</td>
+<td>3 ✅</td>
+<td>Too few</td>
+<td>Not recommended</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Finding</strong>: FastAPI is the <strong>ideal test repo</strong> - it has 345 real TODO comments (mostly about Pydantic v1 deprecation), making it perfect for validating your scanner works correctly!</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

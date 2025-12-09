@@ -13,7 +13,23 @@ Testing the `@cursor-ai/january` npm package. See [test-january/README.md](./tes
 ## Setup
 
 ```bash
-npm install
+# Install dependencies for test-january
+cd test-january && npm install
+```
+
+## Running Tests
+
+From the root directory:
+```bash
+CURSOR_API_KEY=your_api_key npm test
+CURSOR_API_KEY=your_api_key npm run check-flag
+```
+
+Or from the `test-january` directory:
+```bash
+cd test-january
+CURSOR_API_KEY=your_api_key npm test
+CURSOR_API_KEY=your_api_key npm run check-flag
 ```
 
 ## Environment Variables

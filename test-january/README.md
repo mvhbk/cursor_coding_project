@@ -16,11 +16,13 @@ npm i
 CURSOR_API_KEY=your_api_key npm test
 ```
 
-Or directly:
+Or directly using npx:
 
 ```bash
-CURSOR_API_KEY=your_api_key tsx hello-agent.ts "List files in this directory"
+CURSOR_API_KEY=your_api_key npx tsx hello-agent.ts "List files in this directory"
 ```
+
+**Note:** `tsx` is installed locally. Use `npx tsx` to run it, or use the npm scripts above.
 
 ## What this tests
 
